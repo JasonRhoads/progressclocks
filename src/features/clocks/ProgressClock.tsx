@@ -73,7 +73,7 @@ export default function ProgressClock({
             }}
             className={
               onProgressChange
-                ? 'cursor-pointer transition-opacity hover:opacity-75 focus-visible:opacity-75'
+                ? 'cursor-pointer transition-opacity hover:opacity-75 outline-none focus-visible:stroke-white focus-visible:stroke-[3px]'
                 : undefined
             }
           />

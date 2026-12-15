@@ -9,6 +9,7 @@ import {
   completeClock,
   isClockComplete,
   getClockPercentage,
+  updateClock,
 } from './clockUtils'
 
 describe('createClock', () => {
@@ -212,5 +213,102 @@ describe('getClockPercentage', () => {
     )
 
     expect(getClockPercentage(clock)).toBe(100)
+  })
+
+})
+
+describe('updateClock', () => {
+  it('updates the clock name', () => {
+    const clock = createClock({ name: 'Original' })
+
+    const updated = updateClock(clock, {
+      name: 'Updated',
+    })
+
+    expect(updated.name).toBe('Updated')
+  })
+
+  it('preserves the original clock ID', () => {
+    const clock = createClock({ name: 'Test' })
+
+    expect(
+      updateClock(clock, { name: 'Updated' }).id,
+    ).toBe(clock.id)
+  })
+
+  it('preserves the creation timestamp', () => {
+    const clock = createClock({ name: 'Test' })
+
+    expect(
+      updateClock(clock, { name: 'Updated' }).createdAt,
+    ).toBe(clock.createdAt)
+  })
+
+  it('preserves progress when increasing segments', () => {
+    const clock = setClockProgress(
+      createClock({ name: 'Test', segments: 4 }),
+      3,
+    )
+
+    const updated = updateClock(clock, { segments: 8 })
+
+    expect(updated.segments).toBe(8)
+    expect(updated.progress).toBe(3)
+  })
+
+  it('clamps progress when reducing segments', () => {
+    const clock = setClockProgress(
+      createClock({ name: 'Test', segments: 8 }),
+      6,
+    )
+
+    const updated = updateClock(clock, { segments: 4 })
+
+    expect(updated.segments).toBe(4)
+    expect(updated.progress).toBe(4)
+  })
+
+  it('preserves properties that are not updated', () => {
+    const clock = createClock({
+      name: 'Test',
+      description: 'Original description',
+      type: 'danger',
+      color: '#ef4444',
+    })
+
+    const updated = updateClock(clock, {
+      name: 'Updated',
+    })
+
+    expect(updated.description).toBe(clock.description)
+    expect(updated.type).toBe(clock.type)
+    expect(updated.color).toBe(clock.color)
+  })
+
+  it('does not mutate the original clock', () => {
+    const clock = createClock({ name: 'Original' })
+
+    const updated = updateClock(clock, {
+      name: 'Updated',
+    })
+
+    expect(clock.name).toBe('Original')
+    expect(updated).not.toBe(clock)
+  })
+
+  it('allows optional text fields to be cleared', () => {
+    const clock = createClock({
+      name: 'Test',
+      description: 'Description',
+      completionOutcome: 'Outcome',
+    })
+
+    const updated = updateClock(clock, {
+      description: '',
+      completionOutcome: '',
+    })
+
+    expect(updated.description).toBe('')
+    expect(updated.completionOutcome).toBe('')
   })
 })
