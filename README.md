@@ -1,75 +1,88 @@
-# React + TypeScript + Vite
+# Progress Clocks
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An interactive, browser-based progress clock application designed for tabletop role-playing games (TTRPGs), game masters, and players.
 
-Currently, two official plugins are available:
+## Overview
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Progress Clocks provides a simple visual way to track obstacles, objectives, threats, and ongoing events during tabletop gaming sessions.
 
-## React Compiler
+Create, customize, and manage multiple progress clocks without requiring an account or installing additional software.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Planned Features
 
-## Expanding the ESLint configuration
+- Create and manage multiple progress clocks
+- Customize clock names, colors, and segment counts
+- Interactive clock segments
+- Increment, decrement, and reset progress
+- Preconfigured clock templates
+- Clock history and management
+- Local browser storage
+- JSON import and export
+- Responsive design
+- Light and dark modes
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Clock Types
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- Simple Clock
+- Danger Clock
+- Racing Clocks
+- Linked Clocks
+- Mission Clock
+- Tug-of-War Clock
+- Long-Term Project Clock
+- Faction Clock
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Technology Stack
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+| Technology | Purpose |
+|---|---|
+| React | User interface |
+| TypeScript | Type safety |
+| Vite | Development and build tooling |
+| Tailwind CSS v4 | Styling |
+| SVG | Interactive clock rendering |
+| LocalStorage | Client-side persistence |
+| GitHub Actions | Continuous integration |
 
+## Getting Started
+
+### Prerequisites
+
+- Node.js
+- npm
+- Git
+
+### Installation
+
+```bash
+git clone https://github.com/JasonRhoads/progressclocks.git
+cd progressclocks
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+### Available Commands
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| Command | Description |
+|---|---|
+| `npm run dev` | Start the development server |
+| `npm run build` | Create a production build |
+| `npm run lint` | Run ESLint |
+| `npm run preview` | Preview the production build |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Development Workflow
 
-```
+- `main` — Production-ready code
+- `develop` — Development and integration
+- `feature/*` — Individual features and improvements
+- `fix/*` — Bug fixes
+
+## Project Status
+
+Currently in active development.
+
+**Target release:** v0.1.0
+
+## Website
+
+https://progressclocks.com
