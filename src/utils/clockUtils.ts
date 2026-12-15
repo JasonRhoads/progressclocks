@@ -1,17 +1,9 @@
 import type {
   Clock,
-  ClockType,
-  ClockSegmentCount,
+  CreateClockOptions,
+  UpdateClockOptions,
 } from '../types/clock'
 
-interface CreateClockOptions {
-  name: string
-  description?: string
-  type?: ClockType
-  segments?: ClockSegmentCount
-  color?: string
-  completionOutcome?: string
-}
 
 export function createClock(options: CreateClockOptions): Clock {
   const timestamp = new Date().toISOString()
@@ -76,4 +68,24 @@ export function isClockComplete(clock: Clock): boolean {
 
 export function getClockPercentage(clock: Clock): number {
   return Math.round((clock.progress / clock.segments) * 100)
+}
+
+export function updateClock(
+  clock: Clock,
+  options: UpdateClockOptions,
+): Clock {
+  const segments = options.segments ?? clock.segments
+
+  return {
+    ...clock,
+    name: options.name ?? clock.name,
+    description: options.description ?? clock.description,
+    type: options.type ?? clock.type,
+    segments,
+    color: options.color ?? clock.color,
+    completionOutcome:
+      options.completionOutcome ?? clock.completionOutcome,
+    progress: Math.min(clock.progress, segments),
+    updatedAt: new Date().toISOString(),
+  }
 }

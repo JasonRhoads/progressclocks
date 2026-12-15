@@ -22,3 +22,14 @@ export interface Clock {
   createdAt: string
   updatedAt: string
 }
+
+export interface CreateClockOptions {
+  name: string
+  description?: string
+  type?: ClockType
+  segments?: ClockSegmentCount
+  color?: string
+  completionOutcome?: string
+}
+
+export type UpdateClockOptions = Partial<CreateClockOptions>
